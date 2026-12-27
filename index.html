@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chad Eckles</title>
+<meta name="description" content="Chad Eckles, full-stack developer in Texas. Pick a project and try its live demo right on the page: React, Next.js, Node, Go and a World of Warcraft addon in Lua.">
+<meta property="og:title" content="Chad Eckles">
+<meta property="og:description" content="Full-stack developer in Texas. Pick a project and try its live demo in the page.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f7f6ff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121030" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 1l4 8 9-3-4 9 6 6-9 1-1 9-6-7-8 5 2-9-8-4 8-4-2-9 8 5z' fill='%23ff5fa8' stroke='%231d1a4a' stroke-width='2.4' stroke-linejoin='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<script>try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}</script>
+<style>
+/* typed, so the drawn controls read a real color in either mode */
+@property --sk-ink{syntax:"<color>";inherits:true;initial-value:#1d1a4a}
+@property --sk-soft{syntax:"<color>";inherits:true;initial-value:#b8b3ff}
+@property --sk-card{syntax:"<color>";inherits:true;initial-value:#fff}
+@property --sk-track{syntax:"<color>";inherits:true;initial-value:#c9cbe0}
+:root{color-scheme:light dark;
+  --paper:light-dark(#f7f6ff,#121030);--card:light-dark(#fff,#1e1b48);--mist:light-dark(#e9e6ff,#2b2762);
+  --ink:light-dark(#1d1a4a,#f1efff);--soft:light-dark(#5a5587,#b9b4e4);--lav:light-dark(#b8b3ff,#4d46a8);--pink:#ff5fa8;
+  --on-ink:light-dark(#fff,#1d1a4a);--on-ink-soft:light-dark(#b8b3ff,#5a5587);--on-pink:#1d1a4a;--plate:light-dark(#1d1a4a,#121030);
+  --rule:light-dark(rgba(29,26,74,.14),rgba(241,239,255,.16));
+  --bw:3px;--sk-ink:var(--ink);--sk-acc:var(--pink);--sk-soft:var(--lav);--sk-card:var(--card);--sk-track:light-dark(#c9cbe0,#3d3788);
+  --spring:cubic-bezier(.2,2.1,.4,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 16px/1.6 'M PLUS Rounded 1c',system-ui,sans-serif;overflow-x:clip}
+a{color:var(--ink);text-decoration-color:var(--pink);text-decoration-thickness:2.5px;text-underline-offset:4px}
+a:hover{text-decoration-color:var(--ink)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:8px}
+h1,h2,h3{margin:0;font-family:'Dela Gothic One','M PLUS Rounded 1c',sans-serif;font-weight:400;line-height:1.1}
+p{margin:0}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.band{padding-left:max(5vw,18px,env(safe-area-inset-left,0px));padding-right:max(5vw,18px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+
+/* title card: still speed lines behind the name */
+header{position:relative;padding-top:clamp(44px,7vw,88px);padding-bottom:clamp(28px,4vw,44px);isolation:isolate}
+header::before{content:"";position:absolute;inset:0 0 -60px;z-index:-1;
+  background:repeating-conic-gradient(from 4deg at 78% 46%,var(--mist) 0 1.6deg,transparent 1.6deg 5deg,var(--mist) 5deg 5.7deg,transparent 5.7deg 11deg);
+  -webkit-mask:radial-gradient(ellipse 60% 54% at 78% 46%,transparent 24%,#000 62%,transparent 100%);mask:radial-gradient(ellipse 60% 54% at 78% 46%,transparent 24%,#000 62%,transparent 100%)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 40px}
+h1{font-size:clamp(42px,8.4vw,104px);line-height:1;text-shadow:.045em .05em 0 var(--lav)}
+.sub{font-size:clamp(16px,1.6vw,19px);margin-top:20px;max-width:44ch;font-weight:700}
+.tools{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 18px;border:var(--bw) solid var(--ink);border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:800;font-size:15px;white-space:nowrap;cursor:pointer;box-shadow:4px 5px 0 var(--lav);transition:transform .32s var(--spring),box-shadow .16s;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.btn:hover{transform:translate(-1px,-2px);box-shadow:6px 8px 0 var(--lav)}
+.btn:active{transform:translate(2px,4px) scale(1.07,.78);box-shadow:1px 1px 0 var(--lav);transition-duration:.06s}
+.btn.primary{background:var(--pink);color:var(--on-pink)}
+.btn svg{width:19px;height:19px}
+.mode{display:inline-flex;align-items:center;gap:9px}
+.mode svg{width:22px;height:22px}
+.mode:not([data-now=dark]) .moon,.mode[data-now=dark] .sun{display:none}
+#theme{--sk-toggle-w:84px;--sk-card:#fff;--sk-soft:#b8b3ff;margin:0} /* the splash may overlap the page for a moment */
+kbd{font:800 12px/1 'M PLUS Rounded 1c',sans-serif;border:2px solid var(--ink);border-radius:7px;padding:3px 7px;background:var(--card)}
+
+/* filters */
+.filters{overflow-x:auto;scrollbar-width:none;margin:0 -18px 14px;padding:6px 18px 16px}
+.filters::-webkit-scrollbar{display:none}
+
+/* roster + scene */
+.stage{display:grid;grid-template-columns:316px minmax(0,1fr);gap:32px;align-items:start}
+.deck{list-style:none;margin:0;padding:0;border:var(--bw) solid var(--ink);border-radius:18px;background:var(--card);box-shadow:6px 7px 0 var(--lav);overflow:hidden}
+.deck li+li{border-top:1.5px solid var(--rule)}
+.pc{width:100%;border:0;background:none;text-align:left;cursor:pointer;padding:11px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center;transition:padding .3s var(--spring)}
+.pc b{font-weight:800;font-size:15.5px;line-height:1.35}
+.pc small{grid-column:1;color:var(--soft);font-size:13px;line-height:1.4}
+.pc .live{grid-row:1/3;grid-column:2;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;border:2px solid var(--ink);background:var(--card)}
+.pc:hover{background:var(--mist);padding-left:22px}
+.pc:focus-visible{outline-offset:-5px;border-radius:14px}
+.pc[aria-current=true]{background:var(--ink);color:var(--on-ink);padding-left:22px}
+.pc[aria-current=true] small{color:var(--on-ink-soft)}
+.pc[aria-current=true] .live{background:var(--pink);color:var(--on-pink);border-color:var(--pink)}
+
+.show{border:var(--bw) solid var(--ink);border-radius:22px;background:var(--card);box-shadow:8px 9px 0 var(--lav);padding:clamp(20px,2.8vw,34px)}
+.show-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px 28px;align-items:flex-start}
+.show-top>div:first-child{flex:1 1 360px}
+.show h2{font-size:clamp(28px,3.9vw,46px)}
+.show .desc{font-size:16.5px;max-width:60ch;margin-top:12px}
+.stack{margin-top:12px;color:var(--soft);font-weight:700;font-size:14.5px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+
+.browser{margin-top:24px;border-radius:16px;overflow:hidden;border:var(--bw) solid var(--ink);background:var(--card)}
+.bar{display:flex;align-items:center;gap:12px;padding:9px 14px;border-bottom:var(--bw) solid var(--ink);background:var(--lav);font-size:14px;font-weight:700}
+.url{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar a{white-space:nowrap}
+.viewport{position:relative;height:min(560px,62vh);overflow:hidden;background:var(--paper)}
+.viewport iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;color-scheme:light}
+.loading{position:absolute;inset:0;display:grid;place-items:center;font-weight:700}
+.hint{font-size:14px;color:var(--soft);margin-top:10px}
+.nodemo{margin-top:24px;border-radius:16px;background:var(--mist);padding:clamp(18px,2.6vw,28px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 32px;align-items:center}
+.nodemo code{font:700 14px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.plates{display:flex;flex-direction:column;gap:14px;padding:18px 26px;border-radius:12px;background:var(--plate)}
+.np{display:grid;gap:5px;justify-items:center;color:#fff;font-size:13px;font-weight:700}
+.np .hp{width:150px;height:10px;border-radius:3px;background:#45417a;overflow:hidden}
+.np .hp i{display:block;height:100%}
+.np .tag{font-weight:800;font-size:12px;padding:2px 9px;border-radius:5px}
+
+.points{margin:24px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px 30px}
+.points li{position:relative;padding-left:24px;font-size:15.5px}
+.points li::before{content:"";position:absolute;left:0;top:.42em;width:13px;height:13px;background:var(--pink);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.nav2{display:flex;justify-content:space-between;align-items:center;margin-top:26px;font-weight:700}
+.nav2 span:last-child{display:flex;gap:12px}
+
+section.more{padding-top:clamp(64px,8vw,104px);padding-bottom:clamp(48px,6vw,80px)}
+.more h2{font-size:clamp(25px,3.4vw,40px);max-width:22ch}
+.lead{margin-top:14px;max-width:60ch}
+.langbar{display:flex;height:30px;border:var(--bw) solid var(--ink);border-radius:999px;overflow:hidden;margin-top:26px;background:var(--ink);gap:3px;box-shadow:4px 5px 0 var(--lav)}
+.langbar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;font-size:15px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:13px;height:13px;border-radius:4px;border:2px solid var(--ink)}
+.legend b{font-weight:800}
+details{margin-top:34px;border:var(--bw) solid var(--ink);border-radius:18px;background:var(--card);box-shadow:5px 6px 0 var(--lav)}
+summary{cursor:pointer;padding:15px 20px;font-weight:800;border-radius:15px}
+details[open] summary{background:var(--lav);border-bottom:var(--bw) solid var(--ink);border-radius:14px 14px 0 0}
+.repos{columns:3 240px;column-gap:34px;font-size:15px;padding:12px 20px 18px}
+.repos p{break-inside:avoid;padding:6px 0;overflow-wrap:anywhere}
+.repos span{color:var(--soft);font-size:14px}
+
+/* experience + contact */
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px clamp(32px,6vw,88px);align-items:start}
+.links{display:flex;gap:22px;margin-top:20px;font-weight:800}
+.jobs{list-style:none;margin:0;padding:6px 0 0;border-left:var(--bw) solid var(--ink)}
+.jobs li{position:relative;padding:0 0 30px 32px}
+.jobs li:last-child{padding-bottom:0}
+.jobs li::before{content:"";position:absolute;left:-15px;top:0;width:27px;height:27px;background:var(--pink);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.jobs h3{font-size:21px}
+.role{font-weight:800;margin:6px 0 4px}
+.role span{color:var(--soft);font-weight:700;margin-left:10px;white-space:nowrap}
+form{display:grid;gap:18px;padding:clamp(20px,2.8vw,32px);border:var(--bw) solid var(--ink);border-radius:22px;background:var(--card);box-shadow:8px 9px 0 var(--lav)}
+form label{display:grid;gap:6px;font-weight:800}
+form :is(input,textarea){width:100%;font:500 16px/1.5 'M PLUS Rounded 1c',sans-serif;color:var(--ink);background:var(--paper);border:var(--bw) solid var(--ink);border-radius:12px;padding:10px 14px;resize:vertical}
+.send{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:4px}
+#sent{font-weight:700;flex:1 1 200px}
+#send{--sk-card:var(--pink);--sk-ink:var(--on-pink);--sk-acc:var(--on-pink);--sk-btn-line:var(--ink);--sk-btn-sh:4px 5px 0 var(--lav)}
+#send::part(button){font:800 17px/1.1 'M PLUS Rounded 1c',sans-serif}
+#contact{overflow-x:clip} /* the send button draws past its edges */
+.find{display:none}
+
+footer{border-top:var(--bw) solid var(--ink);background:var(--card);padding-top:24px;padding-bottom:30px;font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px}
+
+/* search: the page fades back so the drawn effects stay visible around the box */
+header,main,footer{transition:opacity .15s}
+body.searching :is(header,main,footer){opacity:.28}
+dialog{border:var(--bw) solid var(--ink);border-radius:18px;padding:0;width:min(540px,calc(100vw - 36px));background:var(--card);color:var(--ink);box-shadow:7px 8px 0 var(--lav);margin-top:17vh;overflow:hidden}
+dialog::backdrop{background:transparent}
+dialog input{width:100%;border:0;border-bottom:var(--bw) solid var(--ink);border-radius:0;background:none;color:var(--ink);font:700 16px 'M PLUS Rounded 1c',sans-serif;padding:17px 20px;outline:0}
+dialog input::placeholder{color:var(--soft)}
+.pl{max-height:min(380px,50vh);overflow-y:auto}
+.pl button{display:flex;justify-content:space-between;gap:16px;width:100%;border:0;background:none;text-align:left;padding:11px 20px;cursor:pointer;font-weight:800;font-size:15px}
+.pl button small{color:var(--soft);font-size:13px;font-weight:500}
+.pl button.sel{background:var(--ink);color:var(--on-ink)}
+.pl button.sel small{color:var(--on-ink-soft)}
+.pl p{padding:14px 20px}
+
+@media(max-width:900px){
+  .about{grid-template-columns:minmax(0,1fr)}
+  .stage{grid-template-columns:minmax(0,1fr);gap:26px}
+  .deck{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin}
+  .deck li{flex:0 0 218px;scroll-snap-align:start}
+  .deck li+li{border-top:0;border-left:1.5px solid var(--rule)}
+  .pc{height:100%}
+  .show{scroll-margin-top:70px}
+  .nodemo{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){.tools{gap:9px}#theme{--sk-toggle-w:72px}.tools :is(kbd,#palBtn span,.mode svg){display:none}.find{display:block}.tools .btn{padding:0 11px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap head">
+    <div>
+      <h1 id="name">Chad Eckles</h1>
+      <p class="sub">Full-stack developer in Texas. Pick a project and try its live demo right here.</p>
+    </div>
+    <div class="tools">
+      <button class="btn" id="palBtn" type="button" aria-haspopup="dialog" aria-label="Search projects"><svg class="find" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.500"/><path d="M15.200 15.200L21 21"/></svg><span>Search</span> <kbd>Ctrl K</kbd></button>
+      <a class="btn" href="https://github.com/ceckles">GitHub</a>
+      <a class="btn primary" href="#contact">Contact</a>
+      <span class="mode" id="mode">
+        <svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A9 9 0 0 1 9.4 3.5a9 9 0 1 0 11.1 11.1Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0l2.4 5.2 5.4-2-2 5.4L24 12l-6.200 2.400 2 5.400-5.400-2L12 24l-2.400-6.200-5.400 2 2-5.400L0 12l6.200-3.400-2-5.400 5.400 2z"/></svg>
+        <sakuga-toggle id="theme" label="Dark mode"></sakuga-toggle></span>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-label="Projects">
+  <div class="wrap">
+    <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+    <div class="stage">
+      <ul class="deck" id="deck" aria-label="Projects"></ul>
+      <article class="show" id="show" aria-live="polite"></article>
+    </div>
+  </div>
+</section>
+
+<section class="band more" id="about" aria-labelledby="exp-h">
+  <div class="wrap about">
+    <div>
+      <h2 id="exp-h">Experience</h2>
+      <p class="lead">I like shipping small, useful tools, from Go CLIs to React apps, and picking up new stacks in my free time.</p>
+      <p class="lead">When I'm not shipping code, I'm serving in the Army Reserves or hunting down the best new restaurant in town.</p>
+      <p class="links"><a href="https://www.linkedin.com/in/chad-eckles/">LinkedIn</a> <a href="https://github.com/ceckles">GitHub</a> <a href="https://x.com/chad1020">X</a></p>
+    </div>
+    <ol class="jobs">
+      <li><h3>Amplify AI</h3><p class="role">Manager, Development and IT Systems <span>Jan 2026 to present</span></p>
+        <p>Leading development and IT systems, working across the JavaScript and TypeScript stack from front end to back-end services.</p></li>
+      <li><h3>Verizon</h3><p class="role">Full-Stack Developer <span>Until 2025</span></p>
+        <p>Built and maintained web applications with React, Node.js and TypeScript.</p></li>
+      <li><h3>U.S. Army Reserve</h3><p class="role">Service Member <span>Ongoing</span></p>
+        <p>Serving alongside a full-time development career.</p></li>
+      <li><h3>Full Sail University</h3><p class="role">A.S. in Computer Science</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band more" aria-labelledby="lang-h">
+  <div class="wrap">
+    <h2 id="lang-h">Mostly JavaScript, with Go growing since 2023</h2>
+    <p class="lead">Primary language of each of the <span class="nrepo"></span> public repositories on GitHub, checked live each time this page loads.</p>
+    <div class="langbar" id="langbar" role="img"></div>
+    <div class="legend" id="legend"></div>
+    <details id="all">
+      <summary>Every public repository (<span class="nrepo"></span>)</summary>
+      <div class="repos" id="repos"></div>
+    </details>
+  </div>
+</section>
+
+<section class="band more" id="contact" aria-labelledby="con-h">
+  <div class="wrap about">
+    <div>
+      <h2 id="con-h">Interested in working together?</h2>
+      <p class="lead">Open to full-time roles, freelance projects and consulting work. I usually respond within 1 to 2 business days.</p>
+    </div>
+    <form id="form" action="https://formspree.io/f/xjgnygkz" method="POST">
+      <label>Name <input name="name" autocomplete="name" required></label>
+      <label>Email <input type="email" name="email" autocomplete="email" required></label>
+      <label>Message <textarea name="message" rows="5" required></textarea></label>
+      <div class="send"><sakuga-button id="send" type="submit">Send message</sakuga-button><p id="sent" role="status"></p></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <span>Chad Eckles · <a href="https://github.com/ceckles">github.com/ceckles</a></span>
+    <span>Effects drawn with <a href="https://github.com/finktheartist/sakuga-vfx">Sakuga VFX</a></span>
+  </div>
+</footer>
+
+<dialog id="pal" aria-label="Search projects">
+  <input id="palIn" placeholder="Find a project or technology" autocomplete="off" aria-label="Search">
+  <div class="pl" id="palList"></div>
+</dialog>
+
+<script src="sakuga/segmented.js"></script>
+<script src="sakuga/toggle.js"></script>
+<script src="sakuga/button.js"></script>
+<script src="sakuga/words.js"></script>
+<script>
+{
+const GH = 'https://github.com/ceckles/';
+const LC = {Lua:'#6d6ae8',JavaScript:'#e2b714',TypeScript:'#3178c6',Go:'#00a7d0',Java:'#b07219','C++':'#f34b7d',Astro:'#ff5a03',None:'#9aa1ad'};
+const FILTERS = ['All','Live demo','Front end','Full stack','APIs','Go','Games'];
+const P = [
+  {id:'help-or-not',name:'Help or Not',year:2026,lang:'Lua',repo:'Help-or-Not',cats:['Games'],
+   stack:['Lua','WoW addon API','5 game clients'],
+   desc:'A World of Warcraft addon for marking players as Griefer, Rude, Annoying, KOS or Helpful, then blocking the bad ones and stamping them across the game UI.',
+   points:['Blocks chat, whispers, trades, group and guild invites, and duels from marked players','Stamps nameplates, unit frames (Blizzard or EllesmereUI), tooltips and Group Finder','Recent list of the last 50 players you grouped with or who attacked you','KOS mode: a raid warning when their nameplate appears, last-seen zone and kill counts','Retail, Classic Era, TBC Anniversary, MoP Classic and WoW Forever, with list import and export']},
+  {id:'popular-movies',name:'Popular Movies',year:2025,lang:'JavaScript',repo:'vite-popularmovies',live:'https://vite-popularmovies.vercel.app',cats:['Front end'],
+   stack:['React 19','Vite','Tailwind 4','Appwrite','TMDB API'],
+   desc:'Movie search on TMDB data, with a trending list built from what visitors actually search for.',
+   points:['Debounced search against the TMDB API','Top five most-searched films, stored in Appwrite','React 19, Vite 7 and Tailwind 4']},
+  {id:'go-airport',name:'GO-Airport',year:2025,lang:'Go',repo:'GO-Airport',cats:['Go'],
+   stack:['Go','go test','GitHub Actions'],
+   desc:'An airport operations model in Go: airports, planes, pilots, crew and passengers, with total-weight calculations. A port of a 2021 bootcamp project.',
+   points:['Build, test and CI workflows in GitHub Actions','Tests run with the race detector and a coverage report on each push and pull request to main','JSON output of the simulated state']},
+  {id:'watchlist-api',name:'Movies Watchlist API',year:2025,lang:'JavaScript',repo:'express-movies',cats:['APIs'],
+   stack:['Express 5','Prisma','PostgreSQL (Neon)','JWT','Zod'],
+   desc:'A REST API for movies and user watchlists, with JWT authentication and validated requests.',
+   points:['Express 5 on Node.js','Prisma ORM on PostgreSQL hosted by Neon','JWT authentication and Zod request validation','Secrets managed with Doppler']},
+  {id:'crypto-watch',name:'Crypto Watch',year:2025,lang:'JavaScript',repo:'crypto-watch',live:'https://crypto-watch-puce.vercel.app',cats:['Front end'],
+   stack:['React 19','React Router','Recharts','Vite','CoinGecko API'],
+   desc:'A tracker for the top 100 cryptocurrencies, with seven-day price charts and a page for each coin.',
+   points:['Live CoinGecko data','Seven-day history charts with Recharts','Search, five sort orders, and grid or list views','Light and dark themes that persist between visits']},
+  {id:'inventory',name:'Inventory Manager',year:2025,lang:'TypeScript',repo:'nextjs-fullstack',live:'https://nextjs-fullstack-swart-delta.vercel.app',cats:['Full stack'],
+   stack:['Next.js 16','React 19','Prisma','PostgreSQL','Stack Auth','Tailwind 4'],
+   desc:'Full-stack inventory management: sign-in, product management and an analytics dashboard.',
+   points:['Back end built with Next.js Server Actions, which add and delete products on the server','Prisma on PostgreSQL (Neon), validated with Zod','Stack Auth for accounts','Recharts dashboard; Biome for linting and formatting']},
+  {id:'react-go',name:'React + Go Tasks',year:2025,lang:'TypeScript',repo:'react-go',live:'https://react-go-api-task.vercel.app',cats:['Full stack','Go','APIs'],
+   stack:['Go Fiber','MongoDB','React','TypeScript','Chakra UI'],
+   desc:'A task app with a Go REST API on Fiber and MongoDB, and a React and TypeScript front end.',
+   points:['Go Fiber API hosted on Render, front end on Vercel','React, Vite and TypeScript with Chakra UI','Live reload with Air during development']},
+  {id:'task-cli',name:'GO-Task-Cli',year:2024,lang:'Go',repo:'GO-Task-Cli',cats:['Go'],
+   stack:['Go','Cobra','CSV storage'],
+   desc:'A command-line task manager: add, list, complete and delete tasks from the terminal.',
+   points:['Commands built with Cobra','Tasks stored in a CSV file; IDs re-sequence after a delete','Shows when each task was created as relative time']},
+  {id:'rss-scraper',name:'Go RSS Scraper',year:2024,lang:'Go',repo:'go-rss-scraper',cats:['Go','APIs'],
+   stack:['Go','PostgreSQL','sqlc','goose','Docker'],
+   desc:'A Go service that scrapes RSS feeds into Postgres and serves users, feeds and follows over an authenticated API.',
+   points:['Schema migrations with goose, typed queries generated by sqlc','Handlers for users, feeds and feed follows, with auth middleware','Scraper for followed feeds','Ships with a Dockerfile']},
+  {id:'travel-log',name:'Travel Log',year:2023,lang:'TypeScript',repo:'nextjs-travellog',cats:['Full stack','APIs'],
+   stack:['Next.js 13','MongoDB','Leaflet','Zod','Tailwind'],
+   desc:'A map of places visited, where you can pin new locations. Built on the Next.js 13 app directory.',
+   points:['REST endpoint to list and add travel logs, validated with Zod','Server components with MongoDB','Leaflet map with a custom Mapbox Studio tile layer','Forms with react-hook-form; Tailwind and DaisyUI']},
+  {id:'go-jwt',name:'Go JWT API',year:2023,lang:'Go',repo:'Go-JWT',cats:['Go','APIs'],
+   stack:['Go','Gin','MongoDB','JWT','bcrypt'],
+   desc:'A Go API server with JWT authentication, built on Gin with MongoDB.',
+   points:['bcrypt password hashing and request validation','Token issue and verification','Postman collection included for testing']},
+  {id:'mtg',name:'MTG Card Finder',year:2022,lang:'JavaScript',repo:'reactmtgcardfinder',live:'https://reactmtgcardfinder.vercel.app/',cats:['Front end'],
+   stack:['React','Hooks','REST API'],
+   desc:'Search Magic: The Gathering cards, see their details and find vendors selling them. A React rewrite of an earlier plain JavaScript app.',
+   points:['Function components with useState and useEffect','Card data from an external API, with links to card vendors']},
+];
+P.forEach(p => { if (p.live) p.cats.push('Live demo'); });
+
+const REPOS = [
+  ['Help-or-Not',2026,'Lua'],['vite-popularmovies',2025,'JavaScript'],['GO-Airport',2025,'Go'],['express-movies',2025,'JavaScript'],
+  ['crypto-watch',2025,'JavaScript'],['nest-js',2025,'TypeScript'],['nextjs-fullstack',2025,'TypeScript'],['react-go',2025,'TypeScript'],
+  ['springboot-rps',2025,'Java'],['go-rss-scraper',2024,'Go'],['Go-API-Cal',2024,'Go'],['GO-Task-Cli',2024,'Go'],['oled_stepper',2024,'C++'],
+  ['nextjs-travellog',2023,'TypeScript'],['Go-JWT',2023,'Go'],['GO-API-Server',2023,'Go'],
+  ['Logger',2022,'JavaScript'],['basicReactExpress',2022,'JavaScript'],['Multiverse-Projects',2022,'JavaScript'],['GenerationProjects',2022,'Java'],
+  ['ceckles',2022,'None'],['reactmtgcardfinder',2022,'JavaScript'],['react-chore-bot',2022,'JavaScript'],['mv_mod2_final_tomRiddle',2021,'JavaScript'],
+  ['mv_tiemyknot',2021,'JavaScript'],['React-RMDB',2021,'JavaScript'],['MongerAdventures',2021,'Java'],['MTGCardView',2021,'JavaScript'],
+  ['ceckles.github.io',2021,'Astro'],['monster-rolodex',2021,'JavaScript'],['todo-list-react',2020,'JavaScript'],
+];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+const deck = $('deck'), show = $('show'), filters = $('filters');
+const FX = window.SakugaFX;
+/* the drawn effects need their own night colors: light speed lines, white lettering */
+const system = matchMedia('(prefers-color-scheme: dark)'), root = document.documentElement;
+const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : system.matches;
+const inkFX = () => Object.assign(FX.P, isDark()
+  ? {ink: "#f1efff", line: "#8f8df7", sfx: ["#ffffff", "#1d1a4a"]}
+  : {ink: "#1d1a4a", line: "#5a4fd8", sfx: ["#1d1a4a", "#ffffff"]});
+function syncTheme(){
+  inkFX();
+  const d = isDark();
+  $('mode').dataset.now = d ? 'dark' : 'light';
+  $('theme').checked = d;
+  $('theme').check(); // recolor now, not at its next look
+  if (root.dataset.theme) document.querySelectorAll('meta[name=theme-color]').forEach(m => m.content = d ? '#121030' : '#f7f6ff');
+}
+$('theme').addEventListener('change', () => {
+  root.dataset.theme = $('theme').checked ? 'dark' : 'light';
+  try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+  syncTheme();
+});
+syncTheme();
+system.addEventListener('change', syncTheme);
+let current = null, filter = 'All';
+
+/* effects: each one answers an action, then the page goes still again */
+const hit = {
+  pick(el){
+    const c = FX.at(el);
+    FX.lines(c.x - c.w / 2 - 6, c.y, {n: 5, dir: Math.PI, len: 44, spread: 20, life: .26});
+    FX.ticks(c.x + c.w / 2 + 6, c.y - c.h / 2, {n: 3, r: 8, len: 15, life: .36});
+    FX.puff(c.x - c.w / 2, c.y + c.h / 2, {size: 9, n: 3, vx: -24, life: .5});
+  },
+  land(){
+    const c = FX.at(show, .5, 0);
+    FX.sfx('don', c.x + c.w * .3, c.y - 6, {size: 128, rot: -.1, life: .6});
+    FX.puff(c.x - c.w / 2 + 6, c.y + c.h, {size: 12, n: 4, vx: -26, life: .6});
+    FX.puff(c.x + c.w / 2 - 6, c.y + c.h, {size: 12, n: 4, vx: 26, life: .6});
+  },
+  swipe(dir){
+    const c = FX.at(show, .5, 0), y = scrollY + innerHeight / 2;
+    FX.windRibbon(c.x + dir * c.w * .3, y - 90, {len: 190, ang: dir > 0 ? -.15 : Math.PI + .15, curl: dir, thick: 13, life: .36});
+    FX.lines(c.x - dir * c.w * .4, y, {n: 8, dir: dir > 0 ? Math.PI : 0, len: 110, spread: 170, life: .26});
+    FX.sfx('hyun', c.x, y - 150, {size: 132, rot: -.12 * dir, life: .42});
+  },
+  spark(el){
+    const c = FX.at(el);
+    FX.ticks(c.x + c.w / 2, c.y - c.h / 2, {n: 3, r: 10, len: 16, life: .4});
+    FX.kira(c.x + c.w / 2 + 6, c.y - c.h / 2 - 8, {r: 13, life: .6});
+    FX.puff(c.x - c.w / 2, c.y + c.h / 2, {size: 8, n: 3, vx: -20, life: .5});
+  },
+};
+const spring = (el, frames, ms = 340) => { if (!FX.calm) el.animate(frames, {duration: ms, easing: 'cubic-bezier(.2,1.5,.4,1)'}); };
+
+/* project list */
+deck.innerHTML = P.map(p => `<li data-id="${p.id}"><button class="pc" type="button" data-id="${p.id}" aria-current="false">
+  <b>${esc(p.name)}</b><small>${esc(p.stack.slice(0, 2).join(', '))}</small>${p.live ? '<span class="live">Live</span>' : ''}</button></li>`).join('');
+
+const visible = () => P.filter(p => filter === 'All' || p.cats.includes(filter));
+let seg, names, syncing = false;
+function drawFilters(){
+  names = FILTERS.filter(f => f === 'All' || P.some(p => p.cats.includes(f)));
+  if (seg && seg.getAttribute('options') === names.join(',')) return;
+  seg = document.createElement('sakuga-segmented');
+  seg.setAttribute('options', names.join(','));
+  seg.addEventListener('change', e => { if (!syncing) applyFilter(e.detail.value); });
+  filters.replaceChildren(seg);
+  seg.shadowRoot.querySelector('canvas.back').style.display = 'none'; // unused by this control, and it widens the scroll strip
+  document.fonts.ready.then(() => seg.snapThumb(seg.idx));
+}
+function applyFilter(f){
+  filter = f;
+  const vis = visible();
+  if (!vis.length) return f === 'All' ? undefined : applyFilter('All');
+  if (seg.items[seg.idx] !== f) { syncing = true; seg.select(names.indexOf(f)); syncing = false; }
+  deck.querySelectorAll('li').forEach(li => li.hidden = !vis.some(p => p.id === li.dataset.id));
+  select(vis.some(p => p.id === current) ? current : vis[0].id);
+}
+
+/* showcase */
+function plates(){
+  const row = (name, hp, col, tag, bg) => `<div class="np"><span>${name}</span><span class="hp"><i style="width:${hp}%;background:${col}"></i></span><span class="tag" style="background:${bg}">${tag}</span></div>`;
+  return `<div class="plates" role="img" aria-label="Illustration of three player nameplates stamped DO NOT HELP, KILL ON SIGHT and HELPFUL">
+    ${row('Player one', 80, '#d8413a', 'DO NOT HELP', '#b8322c')}
+    ${row('Player two', 55, '#d8413a', '☠ KILL ON SIGHT', '#7b3fbf')}
+    ${row('Player three', 100, '#38b45e', 'HELPFUL', '#1f7a3b')}</div>`;
+}
+function frame(p){
+  return `<div class="browser"><div class="bar"><span class="url">${esc(p.live.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</span></div>
+    <div class="viewport"><div class="loading">Loading the live app…</div>
+      <iframe id="ifr" title="Live demo of ${esc(p.name)}" src="${p.live}"
+        sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe></div></div>
+    <p class="hint">This is the real app running. Click around in it.</p>`;
+}
+function nodemo(p){
+  return `<div class="nodemo"><p>No hosted demo for this one. The ${p.lang} source is on GitHub at <code>ceckles/${esc(p.repo)}</code></p>
+    ${p.id === 'help-or-not' ? plates() : ''}</div>`;
+}
+function select(id, push){
+  const p = P.find(x => x.id === id); if (!p) return;
+  const vis = visible(), i = vis.findIndex(x => x.id === id);
+  if (id === current) { const n = show.querySelector('.count'); if (n) n.textContent = `${i + 1} of ${vis.length}`; return; }
+  current = id;
+  deck.querySelectorAll('.pc').forEach(b => b.setAttribute('aria-current', String(b.dataset.id === id)));
+  show.innerHTML = `<div class="show-top"><div><h2>${esc(p.name)}</h2><p class="desc">${esc(p.desc)}</p>
+      <p class="stack">${p.year}: ${p.stack.map(esc).join(', ')}</p></div>
+      <div class="acts">${p.live ? `<a class="btn primary" href="${p.live}" target="_blank" rel="noopener">Open demo</a>` : ''}<a class="btn${p.live ? '' : ' primary'}" href="${GH + p.repo}">Source</a></div></div>
+    ${p.live ? frame(p) : nodemo(p)}
+    <ul class="points">${p.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    <div class="nav2"><span class="count">${i + 1} of ${vis.length}</span><span>
+      <button class="btn" type="button" data-step="-1" aria-label="Previous project">←</button>
+      <button class="btn" type="button" data-step="1" aria-label="Next project">→</button></span></div>`;
+  const f = $('ifr');
+  if (f) f.addEventListener('load', () => show.querySelector('.loading')?.remove());
+  if (push !== false) history.replaceState(null, '', '#' + id);
+}
+function step(d){
+  const vis = visible(), i = vis.findIndex(x => x.id === current);
+  const next = vis[(i + d + vis.length) % vis.length];
+  select(next.id);
+  hit.swipe(d);
+  spring(show, [{transform: `translateX(${d * 70}px) skewX(${-d * 4}deg)`}, {transform: 'none'}]);
+  // scroll only the list, never the page
+  const li = deck.querySelector(`li[data-id="${next.id}"]`);
+  deck.scrollTo({left: li.offsetLeft - deck.offsetLeft, behavior: 'smooth'});
+}
+deck.addEventListener('click', e => {
+  const b = e.target.closest('.pc'); if (!b) return;
+  const changed = b.dataset.id !== current;
+  select(b.dataset.id);
+  hit.pick(b);
+  if (changed) { hit.land(); spring(show, [{transform: 'translateY(-16px) scale(1.012,.985)'}, {transform: 'none'}]); }
+  if (matchMedia('(max-width:900px)').matches) show.scrollIntoView({block: 'start'});
+});
+show.addEventListener('click', e => { const b = e.target.closest('[data-step]'); if (b) step(+b.dataset.step); });
+document.addEventListener('click', e => { const b = e.target.closest('a.btn'); if (b) hit.spark(b); });
+
+/* search */
+const pal = $('pal'), palIn = $('palIn'), palList = $('palList');
+const go = id => { const same = id === current; applyFilter('All'); select(id); show.scrollIntoView({block: 'nearest'}); if (!same) hit.land(); };
+const CMDS = [
+  ...P.map(p => ({pid: p.id, label: p.name, hint: p.stack.slice(0, 2).join(', '), run: () => go(p.id)})),
+  ...FILTERS.slice(1).map(f => ({cat: f, label: 'Show: ' + f, hint: 'filter', run: () => applyFilter(f)})),
+  {label: 'Switch light or dark mode', hint: 'theme', run: () => $('theme').flip()},
+  {label: 'Contact', hint: 'send a message', run: () => $('contact').scrollIntoView()},
+  {label: 'Experience', hint: 'work and education', run: () => $('about').scrollIntoView()},
+  {label: 'GitHub profile', hint: 'opens github.com/ceckles', run: () => location.href = 'https://github.com/ceckles'},
+];
+let sel = 0, shown = [];
+function renderPal(){
+  const q = palIn.value.toLowerCase().trim();
+  shown = CMDS.filter(c => (!c.pid || P.some(p => p.id === c.pid)) && (!c.cat || names.includes(c.cat)) && (c.label + ' ' + c.hint).toLowerCase().includes(q));
+  sel = Math.max(0, Math.min(sel, shown.length - 1));
+  palList.innerHTML = shown.length ? shown.map((c, i) => `<button type="button" data-i="${i}" class="${i === sel ? 'sel' : ''}"><span>${esc(c.label)}</span><small>${esc(c.hint)}</small></button>`).join('')
+    : '<p>Nothing matches.</p>';
+  palList.querySelector('.sel')?.scrollIntoView({block: 'nearest'});
+}
+function openPal(){
+  palIn.value = ''; sel = 0; renderPal(); pal.showModal(); palIn.focus();
+  document.body.classList.add('searching');
+  const c = FX.at(pal);
+  spring(pal, [{transform: 'scale(1.1,.72) rotate(-2.5deg)'}, {transform: 'none'}]);
+  FX.focusLines(c.x, c.y, {rx: c.w * .58, ry: c.h * .62, outer: Math.max(c.w, c.h) * 1.3, n: 46, life: .4});
+  FX.sfx('bashi', c.x, c.y - c.h / 2 - 62, {size: 140, rot: -.07, life: .5});
+}
+pal.addEventListener('close', () => document.body.classList.remove('searching'));
+function run(i){ const c = shown[i]; if (!c) return; pal.close(); c.run(); }
+$('palBtn').addEventListener('click', openPal);
+palIn.addEventListener('input', () => { sel = 0; renderPal(); });
+palIn.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown') { sel++; renderPal(); e.preventDefault(); }
+  if (e.key === 'ArrowUp') { sel--; renderPal(); e.preventDefault(); }
+  if (e.key === 'Enter') { e.preventDefault(); run(sel); }
+});
+palList.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) run(+b.dataset.i); });
+pal.addEventListener('click', e => { if (e.target === pal) pal.close(); });
+
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); pal.open ? pal.close() : openPal(); return; }
+  if (pal.open || !document.activeElement.closest('.deck')) return;
+  const d = /^Arrow(Down|Right)$/.test(e.key) ? 1 : /^Arrow(Up|Left)$/.test(e.key) ? -1 : 0;
+  if (d) { e.preventDefault(); step(d); deck.querySelector(`.pc[data-id="${current}"]`).focus({preventScroll: true}); }
+});
+
+/* contact: the check mark only lands when Formspree says it was delivered */
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const send = $('send'), say = $('sent');
+  send.disabled = true; say.textContent = 'Sending…';
+  try {
+    const r = await fetch($('form').action, {method: 'POST', body: new FormData($('form')), headers: {Accept: 'application/json'}});
+    if (!r.ok) throw r.status;
+    $('form').reset(); send.done(); say.textContent = 'Sent. Thanks, I\'ll get back to you.';
+  } catch { say.innerHTML = 'That didn\'t send, and your message is still here. Try again, or reach me on <a href="https://www.linkedin.com/in/chad-eckles/">LinkedIn</a>.'; }
+  send.disabled = false;
+});
+
+/* languages + repo list */
+$('all').addEventListener('toggle', e => {
+  const c = FX.at($('all').firstElementChild), open = $('all').open;
+  FX.sfx(open ? 'basa' : 'pachin', c.x, c.y - 52, {size: open ? 130 : 100, rot: -.06, life: .5});
+  for (const s of [-1, 1]) FX.puff(c.x + s * c.w / 2, c.y + 10, {size: 10, n: 3, vx: s * 24, life: .55});
+});
+function drawRepos(list){
+  const counts = {};
+  list.forEach(([, , l]) => counts[l] = (counts[l] || 0) + 1);
+  const langs = Object.entries(counts).sort((a, b) => (a[0] === 'None') - (b[0] === 'None') || b[1] - a[1]);
+  const name = l => l === 'None' ? 'None set' : l, col = l => LC[l] || '#9aa1ad';
+  $('langbar').innerHTML = langs.map(([l, n]) => `<i style="flex:${n};background:${col(l)}" title="${esc(name(l))}: ${n}"></i>`).join('');
+  $('langbar').setAttribute('aria-label', langs.map(([l, n]) => `${name(l)} ${n}`).join(', '));
+  $('legend').innerHTML = langs.map(([l, n]) => `<span><i style="background:${col(l)}"></i>${esc(name(l))} <b>${n}</b></span>`).join('');
+  $('repos').innerHTML = list.map(([r, y, l]) => `<p><a href="${GH + encodeURIComponent(r)}">${esc(r)}</a> <span>${y}, ${l === 'None' ? 'no language set' : esc(l)}</span></p>`).join('');
+  document.querySelectorAll('.nrepo').forEach(s => s.textContent = list.length);
+}
+drawRepos(REPOS);
+drawFilters();
+
+/* only list what is public right now: re-check GitHub on every visit */
+fetch('https://api.github.com/users/ceckles/repos?per_page=100&type=owner')
+  .then(r => r.ok ? r.json() : Promise.reject(r.status))
+  .then(data => {
+    const pub = data.filter(d => !d.private && !d.fork), have = new Set(pub.map(d => d.name));
+    drawRepos(pub.sort((a, b) => b.created_at.localeCompare(a.created_at))
+      .map(d => [d.name, +d.created_at.slice(0, 4), d.language || 'None']));
+    for (let i = P.length - 1; i >= 0; i--) {
+      if (have.has(P[i].repo)) continue;
+      deck.querySelector(`li[data-id="${P[i].id}"]`)?.remove();
+      P.splice(i, 1);
+    }
+    drawFilters();
+    if (P.length) applyFilter(names.includes(filter) ? filter : 'All');
+  })
+  .catch(() => {}); // offline or rate-limited: keep the list checked at publish time
+
+/* start */
+const start = location.hash.slice(1);
+select(P.some(p => p.id === start) ? start : 'inventory', false);
+{ const li = deck.querySelector(`li[data-id="${current}"]`); deck.scrollLeft = li.offsetLeft - deck.offsetLeft; }
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h !== current && P.some(p => p.id === h)) { applyFilter('All'); select(h, false); } });
+document.fonts.ready.then(() => FX.later(350, () => {
+  const c = FX.at($('name'));
+  spring($('name'), [{transform: 'scale(1.06,.86)'}, {transform: 'none'}], 420);
+  FX.kira(c.x + c.w / 2 + 14, c.y - c.h / 2, {r: 20, life: .8});
+  FX.kira(c.x + c.w / 2 + 40, c.y - c.h / 2 + 26, {r: 11, life: .7});
+  FX.puff(c.x - c.w / 2, c.y + c.h / 2, {size: 13, n: 4, vx: -26, life: .7});
+}));
+}
+</script>
+</body>
+</html>
